@@ -171,9 +171,19 @@
     @media (max-width: 650px) {
       .wrap { width: min(100% - 28px, 520px); }
       .topbar-inner { height: 64px; }
-      .nav-links { gap: 14px; font-size: .78rem; }
-      .nav-links a:nth-child(2), .nav-links a:nth-child(3) { display: none; }
-      .nav-cta { padding: 9px 12px; font-size: .78rem; }
+      /* Compact header so every control stays inside narrow screens */
+      .topbar-inner { gap: 6px; }
+      .brand { gap: 7px; font-size: .88rem; white-space: nowrap; }
+      .brand-mark { width: 32px; height: 32px; border-radius: 11px; }
+      .nav-links { display: none; }
+      .theme-toggle { padding: 7px 8px; font-size: .68rem; }
+      .nav-cta {
+        padding: 7px 9px;
+        font-size: .68rem;
+        gap: 4px;
+        white-space: nowrap;
+        flex: 0 0 auto;
+      }
       .hero { padding: 55px 0 56px; }
       .hero-grid { grid-template-columns: 1fr; }
       .hero h1 { font-size: clamp(2.85rem, 13vw, 4.2rem); }
@@ -199,10 +209,273 @@
       .extras-grid { grid-template-columns: 1fr; }
       .footer-inner { align-items: flex-start; flex-direction: column; }
     }
+
+    @media (max-width: 360px) {
+      .topbar-inner { gap: 4px; }
+      .brand { font-size: .82rem; gap: 5px; }
+      .brand-mark { width: 29px; height: 29px; }
+      .theme-toggle { padding: 6px 6px; font-size: .64rem; }
+      .nav-cta { padding: 6px 7px; font-size: .64rem; }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
     }
+        /* DARK AND LIGHT MODE */
+
+    /* Theme toggle button */
+    .theme-toggle {
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 10px 14px;
+      background: var(--white);
+      color: var(--ink);
+      font-size: 0.8rem;
+      font-weight: 750;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .theme-toggle:hover {
+      background: var(--green-2);
+    }
+
+    /* Smooth theme transition */
+    body,
+    .topbar,
+    .quick-strip,
+    .subject-card,
+    .category-card,
+    .toolkit-card,
+    .extra-panel,
+    .manual-row,
+    .subject-menu a,
+    footer {
+      transition: background-color 0.25s ease,
+                  color 0.25s ease,
+                  border-color 0.25s ease;
+    }
+
+    /* DARK THEME */
+    body.dark-mode {
+      --ink: #e5eee9;
+      --muted: #a3b5ad;
+      --paper: #101a18;
+      --white: #1b2925;
+      --line: #34453e;
+      --green: #102d27;
+      --green-2: #29483b;
+      --lime: #d8f36a;
+
+      color: var(--ink);
+    }
+
+    /* Navigation */
+    body.dark-mode .topbar {
+      background: rgba(16, 26, 24, 0.94);
+      border-color: var(--line);
+    }
+
+    body.dark-mode .nav-links {
+      color: #c0d0c8;
+    }
+
+    body.dark-mode .nav-links a:hover {
+      color: var(--lime);
+    }
+
+    /* Main resource sections */
+    body.dark-mode .quick-strip {
+      background: #17231f;
+    }
+
+    body.dark-mode .subject-card,
+    body.dark-mode .category-card,
+    body.dark-mode .toolkit-card,
+    body.dark-mode .extra-panel {
+      background: var(--white);
+      border-color: var(--line);
+    }
+
+    /* Subject links */
+    body.dark-mode .subject-chips a {
+      color: #c6d6ce;
+      border-color: var(--line);
+    }
+
+    body.dark-mode .subject-chips a:hover {
+      background: #29483b;
+    }
+
+    body.dark-mode .subject-menu a {
+      background: #1b2925;
+      color: #d5e5dc;
+      border-color: var(--line);
+    }
+
+    body.dark-mode .subject-menu a:hover {
+      background: #29483b;
+      color: var(--lime);
+    }
+
+    /* Category icons */
+    body.dark-mode .category-label span {
+      background: #29483b;
+    }
+
+    /* Coding section */
+    body.dark-mode .coding-section {
+      background: #172722;
+    }
+
+    body.dark-mode .toolkit-card {
+      border-color: var(--line);
+    }
+
+    /* Manual and PDF rows */
+    body.dark-mode .manual-row {
+      background: #24332e;
+      border-color: #34453e;
+      color: var(--ink);
+    }
+
+    body.dark-mode .manual-row a,
+    body.dark-mode .small-link {
+      color: #b6e6a1;
+    }
+
+    /* Questions and extra content */
+    body.dark-mode .question {
+      border-color: var(--line);
+    }
+
+    body.dark-mode .question p {
+      color: #b6d5b4;
+    }
+
+    body.dark-mode .manual-row small {
+      color: var(--muted);
+    }
+
+    /* Text and footer */
+    body.dark-mode .kicker {
+      color: #b6d58b;
+    }
+
+    body.dark-mode .subject-arrow {
+      color: #c5d5cc;
+      border-color: var(--line);
+    }
+
+    body.dark-mode footer {
+      color: #a3b5ad;
+      border-color: var(--line);
+    }
+
+    body.dark-mode .footer-links a:hover {
+      color: var(--lime);
+    }
+
+    /* Toggle button in dark mode */
+    body.dark-mode .theme-toggle {
+      background: #24332e;
+      color: #e5eee9;
+      border-color: #52665b;
+    }
+
+    body.dark-mode .theme-toggle:hover {
+      background: #344b40;
+    }
+
+    /* Mobile navigation */
+    @media (max-width: 650px) {
+      .theme-toggle {
+        padding: 8px 9px;
+        font-size: 0.7rem;
+      }
+
+      .topbar-inner {
+        gap: 8px;
+      }
+    }
+
+
+    /* DARK MODE POLISH: HERO STUDY CARD, BUTTONS AND RESOURCE ICONS */
+
+    /* Study plan card */
+    body.dark-mode .study-card {
+      background: #183D33;
+      color: #E5F5ED;
+      border-color: #42665A;
+    }
+
+    body.dark-mode .study-card::after {
+      background: #244A3D;
+      border-color: rgba(255,255,255,.2);
+    }
+
+    body.dark-mode .card-topline { color: #B7CEC2; }
+    body.dark-mode .card-topline span:last-child { color: #B8E6CF; }
+    body.dark-mode .study-card h2 { color: #F0F7F2; }
+    body.dark-mode .study-card p { color: #C3D8CE; }
+    body.dark-mode .progress-track { background: #34564A; }
+    body.dark-mode .progress-track span { background: #70D69A; }
+    body.dark-mode .plan-check {
+      background: #294F40;
+      border-color: #527664;
+      color: #B8E6CF;
+    }
+    body.dark-mode .plan-row:last-child .plan-check {
+      background: #243D34;
+      color: #A6B9AE;
+      border-color: #456052;
+    }
+
+    /* Top navigation call-to-action */
+    body.dark-mode .nav-cta {
+      color: #172b2a;
+      background: #d8f36a;
+      box-shadow: 0 5px 15px rgba(216,243,106,.12);
+    }
+    body.dark-mode .nav-cta:hover {
+      background: #c8e65c;
+      color: #172b2a;
+    }
+
+    /* Quick-strip icons and labels */
+    body.dark-mode .quick-strip { background: #172722; }
+    body.dark-mode .quick-item:nth-child(1) .quick-icon {
+      background: #29483b;
+      color: #b8e6cf;
+    }
+    body.dark-mode .quick-item:nth-child(2) .quick-icon {
+      background: #493b2c;
+      color: #ffd09b;
+    }
+    body.dark-mode .quick-item:nth-child(3) .quick-icon {
+      background: #293e50;
+      color: #b5d8ff;
+    }
+    body.dark-mode .quick-item:nth-child(4) .quick-icon {
+      background: #403653;
+      color: #d8c5ff;
+    }
+    body.dark-mode .quick-item strong { color: #e5eee9; }
+    body.dark-mode .quick-item small { color: #a3b5ad; }
+
+    /* Keep LAC chips consistent with every other subject card */
+    body.dark-mode .subject-card.lac-card .subject-chips a {
+      background: #29483b;
+      color: #c6d6ce;
+      border-color: #34453e;
+    }
+    body.dark-mode .subject-card.lac-card .subject-chips a:hover {
+      background: #29483b;
+      color: #c6d6ce;
+      border-color: #34453e;
+    }
+
   </style>
 </head>
 <body>
@@ -213,6 +486,9 @@
       <nav class="nav-links" aria-label="Main navigation">
         <a href="#subjects">Subjects</a>
               </nav>
+              <button id="theme-toggle" class="theme-toggle" type="button">
+        🌙 Dark Mode
+      </button>
       <a class="nav-cta" href="#subjects">Explore library <span aria-hidden="true">↗</span></a>
     </div>
   </header>
@@ -760,19 +1036,49 @@
       #cho .category-label > span {
         margin-left: auto;
       }
-      .resource-toggle {
-        flex: 0 0 auto;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        padding: 5px 10px;
-        background: var(--white);
-        color: var(--green);
-        font-size: .72rem;
-        font-weight: 800;
-        line-height: 1.35;
-        cursor: pointer;
+      /* Expand / Collapse controls: keep their labels readable without hover */
+      button.resource-toggle,
+      button.resource-toggle:link,
+      button.resource-toggle:visited {
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        flex: 0 0 auto !important;
+        min-height: 28px !important;
+        border: 1px solid #b8cdbd !important;
+        border-radius: 999px !important;
+        padding: 5px 10px !important;
+        background: #edf5ed !important;
+        color: #174e43 !important;
+        -webkit-text-fill-color: #174e43 !important;
+        font-family: inherit !important;
+        font-size: .72rem !important;
+        font-weight: 800 !important;
+        line-height: 1.35 !important;
+        text-decoration: none !important;
+        text-shadow: none !important;
+        opacity: 1 !important;
+        visibility: visible !important;
+        cursor: pointer !important;
       }
-      .resource-toggle:hover { background: var(--green-2); }
+      button.resource-toggle:hover {
+        background: #dff0e4 !important;
+        color: #123c34 !important;
+        -webkit-text-fill-color: #123c34 !important;
+      }
+      body.dark-mode button.resource-toggle,
+      body.dark-mode button.resource-toggle:link,
+      body.dark-mode button.resource-toggle:visited {
+        border-color: #547064 !important;
+        background: #29483b !important;
+        color: #f0f7f2 !important;
+        -webkit-text-fill-color: #f0f7f2 !important;
+      }
+      body.dark-mode button.resource-toggle:hover {
+        background: #365b49 !important;
+        color: #ffffff !important;
+        -webkit-text-fill-color: #ffffff !important;
+      }
       .resource-toggle:focus-visible {
         outline: 3px solid #8ebf67;
         outline-offset: 2px;
@@ -786,14 +1092,19 @@
       const button = document.createElement('button');
       button.type = 'button';
       button.className = 'resource-toggle';
+      button.style.setProperty('color', '#174e43', 'important');
+      button.style.setProperty('-webkit-text-fill-color', '#174e43', 'important');
+      button.style.setProperty('opacity', '1', 'important');
+      button.style.setProperty('visibility', 'visible', 'important');
       button.textContent = 'Collapse';
       button.setAttribute('aria-expanded', 'true');
-      button.setAttribute('aria-label', 'Collapse ' + title + ' card');
+      button.setAttribute('aria-controls', card.id);
+      button.setAttribute('aria-label', 'Collapse ' + title + ' section');
       button.addEventListener('click', () => {
         const collapsed = card.classList.toggle('is-collapsed');
         button.setAttribute('aria-expanded', String(!collapsed));
         button.textContent = collapsed ? 'Expand' : 'Collapse';
-        button.setAttribute('aria-label', (collapsed ? 'Expand ' : 'Collapse ') + title + ' card');
+        button.setAttribute('aria-label', (collapsed ? 'Expand ' : 'Collapse ') + title + ' section');
       });
       return button;
     }
@@ -806,6 +1117,57 @@
         const title = label && label.querySelector('h4')?.textContent.trim();
         if (label && title) label.append(createResourceToggle(card, title));
       });
+    });
+  </script>
+    <script>
+    // Dark and Light Mode
+
+    const themeToggle = document.getElementById('theme-toggle');
+
+    // Load previously saved theme
+    const savedTheme = localStorage.getItem('studydesk-theme');
+
+    if (savedTheme === 'dark') {
+      document.body.classList.add('dark-mode');
+    }
+
+    // Update button text
+    function updateThemeButton() {
+      if (document.body.classList.contains('dark-mode')) {
+        themeToggle.textContent = '☀️ Light Mode';
+      } else {
+        themeToggle.textContent = '🌙 Dark Mode';
+      }
+    }
+
+    updateThemeButton();
+
+    function updateResourceToggleTheme() {
+      document.querySelectorAll('button.resource-toggle').forEach((button) => {
+        const dark = document.body.classList.contains('dark-mode');
+        const textColor = dark ? '#f0f7f2' : '#174e43';
+        button.style.setProperty('color', textColor, 'important');
+        button.style.setProperty('-webkit-text-fill-color', textColor, 'important');
+      });
+    }
+
+    updateResourceToggleTheme();
+
+    // Switch theme when button is clicked
+    themeToggle.addEventListener('click', () => {
+
+      document.body.classList.toggle('dark-mode');
+
+      const isDark = document.body.classList.contains('dark-mode');
+
+      localStorage.setItem(
+        'studydesk-theme',
+        isDark ? 'dark' : 'light'
+      );
+
+      updateThemeButton();
+      updateResourceToggleTheme();
+
     });
   </script>
 </body>
